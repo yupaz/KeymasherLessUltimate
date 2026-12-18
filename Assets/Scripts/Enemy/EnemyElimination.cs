@@ -11,6 +11,11 @@ public class EnemyElimination : MonoBehaviour
     [SerializeField] private float hitAreaWidth = 1.05f;
     [SerializeField] private float hitAreaDepth = 1.05f;
 
+    [Header("Visual Effects")]
+    [SerializeField] private GameObject enemyExplosionPrefab;
+
+    [SerializeField] private Vector3 explosionOffset = new Vector3(0f, 0.18f, 0f);
+
     private KeyboardInput keyboardInput;
 
     public event Action<int> EnemiesEliminated;
@@ -42,6 +47,7 @@ public class EnemyElimination : MonoBehaviour
             if ( IsEnemyOnKey(enemy, key) )
             {
                 EliminateEnemy(enemy);
+
                 eliminatedCount++;
             }
         }
@@ -53,25 +59,37 @@ public class EnemyElimination : MonoBehaviour
     private bool IsEnemyOnKey ( GameObject enemy, GameObject key )
     {
         Vector3 localPosition = key.transform.InverseTransformPoint(enemy.transform.position);
+        Vector2 hitArea = GetHitAreaSize(key);
 
-        float areaBonus = 0f;
-
-        if ( key.TryGetComponent(out KeyDurability durability) )
-            areaBonus = durability.HitAreaBonus;
-
-        float finalWidth = hitAreaWidth + areaBonus;
-        float finalDepth = hitAreaDepth + areaBonus;
-
-        bool insideWidth = Mathf.Abs(localPosition.x) <= finalWidth / 2f;
-        bool insideDepth = Mathf.Abs(localPosition.z) <= finalDepth / 2f;
+        bool insideWidth = Mathf.Abs(localPosition.x) <= hitArea.x / 2f;
+        bool insideDepth = Mathf.Abs(localPosition.z) <= hitArea.y / 2f;
 
         return insideWidth && insideDepth;
     }
 
     private void EliminateEnemy ( GameObject enemy )
     {
+        PlayExplosion(enemy.transform.position);
+
         enemy.SetActive(false);
 
         Destroy(enemy);
+    }
+
+    private void PlayExplosion ( Vector3 position )
+    {
+        if (enemyExplosionPrefab == null) return;
+
+        Instantiate(enemyExplosionPrefab, position + explosionOffset, Quaternion.identity);
+    }
+
+    public Vector2 GetHitAreaSize ( GameObject key )
+    {
+        float areaBonus = 0f;
+
+        if ( key.TryGetComponent(out KeyDurability durability) )
+            areaBonus = durability.HitAreaBonus;
+
+        return new Vector2(hitAreaWidth + areaBonus, hitAreaDepth + areaBonus);
     }
 }

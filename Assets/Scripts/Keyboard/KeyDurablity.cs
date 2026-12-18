@@ -93,7 +93,7 @@ public class KeyDurability : MonoBehaviour
         return true;
     }
 
-    private Color GetDurabilityColor ()
+    public Color GetDurabilityColor ()
     {
         if ( IsBroken ) return destroyedColor;
 

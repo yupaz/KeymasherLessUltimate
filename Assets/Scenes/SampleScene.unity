@@ -1128,6 +1128,7 @@ GameObject:
   - component: {fileID: 1461884277}
   - component: {fileID: 1461884278}
   - component: {fileID: 1461884279}
+  - component: {fileID: 1461884280}
   m_Layer: 0
   m_Name: Keyboard
   m_TagString: Untagged
@@ -1179,6 +1180,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KeyboardInput
   pressDepth: 0.15
   animationDuration: 0.15
+--- !u!114 &1461884280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461884276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc0cf60516d7ac749a4c179ea48a1355, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyElimination
+  enemySpawner: {fileID: 851385346}
+  hitAreaWidth: 1.05
+  hitAreaDepth: 1.05
 --- !u!1 &1596273028
 GameObject:
   m_ObjectHideFlags: 0

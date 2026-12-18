@@ -77,6 +77,8 @@ public class KeyboardInput : MonoBehaviour
         GameObject key = keyboardGenerator.GetKey(letter);
 
         if ( key == null ) return;
+        if ( key.TryGetComponent(out KeyDurability durability) )
+            if ( ! durability.TryUse() ) return;
 
         PlayKeyAnimation(key);
 

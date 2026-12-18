@@ -102,7 +102,7 @@ public class ScoreManager : MonoBehaviour
             comboText.text = $"COMBO ×{Multiplier}";
 
         if ( killsText != null )
-            killsText.text = $"Éliminations : {TotalKills}";
+            killsText.text = $"KILLS : {TotalKills}";
     }
 
     private void UpdateComboBar ()

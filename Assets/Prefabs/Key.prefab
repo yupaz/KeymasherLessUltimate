@@ -232,10 +232,10 @@ MonoBehaviour:
   maxDurability: 8
   keyRenderer: {fileID: 4131576410359014183}
   durabilityText: {fileID: 1996293547973645236}
-  healthyColor: {r: 0.21176471, g: 0.29803923, b: 0.3882353, a: 1}
-  damagedColor: {r: 1, g: 0.54901963, b: 0, a: 1}
-  criticalColor: {r: 0.7254902, g: 0.1764706, b: 0.1764706, a: 1}
-  destroyedColor: {r: 0.15686275, g: 0.16470589, b: 0.1882353, a: 1}
+  healthyColor: {r: 0, g: 0.3137255, b: 0.3137255, a: 1}
+  damagedColor: {r: 0.3137255, g: 0.16078432, b: 0, a: 1}
+  criticalColor: {r: 0.3137255, g: 0, b: 0, a: 1}
+  destroyedColor: {r: 0.11764706, g: 0.11764706, b: 0.11764706, a: 1}
 --- !u!1 &4030976994626670910
 GameObject:
   m_ObjectHideFlags: 0

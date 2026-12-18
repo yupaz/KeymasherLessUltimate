@@ -6,6 +6,12 @@ public class KeyDurability : MonoBehaviour
     [Header("Durability Settings")]
     [SerializeField] private int maxDurability = 8;
 
+    [Header("Upgrade Settings")]
+    [SerializeField] private int durabilityIncrease = 2;
+    [SerializeField] private int maxDurabilityUpgrades = 3;
+    [SerializeField] private int maxAreaUpgrades = 3;
+    [SerializeField] private float areaIncrease = 0.7f;
+
     [Header("References")]
     [SerializeField] private Renderer keyRenderer;
     [SerializeField] private TMP_Text durabilityText;
@@ -17,11 +23,20 @@ public class KeyDurability : MonoBehaviour
     [SerializeField] private Color destroyedColor = new Color32(40, 42, 48, 255);
 
     private int currentDurability;
+    private int durabilityLevel;
+    private int areaLevel;
+
     private MaterialPropertyBlock propertyBlock;
 
     public int CurrentDurability => currentDurability;
     public int MaxDurability => maxDurability;
     public bool IsBroken => currentDurability <= 0;
+    public int DurabilityLevel => durabilityLevel;
+    public int AreaLevel => areaLevel;
+    public float HitAreaBonus => areaLevel * areaIncrease;
+    public bool CanRepair => currentDurability < maxDurability;
+    public bool CanUpgradeDurability => durabilityLevel < maxDurabilityUpgrades;
+    public bool CanUpgradeArea => areaLevel < maxAreaUpgrades;
 
     private void Awake ()
     {
@@ -52,6 +67,32 @@ public class KeyDurability : MonoBehaviour
         UpdateVisuals();
     }
 
+    public bool UpgradeDurability ()
+    {
+        if ( ! CanUpgradeDurability ) return false;
+
+        durabilityLevel++;
+
+        maxDurability += durabilityIncrease;
+
+        currentDurability = Mathf.Min(maxDurability, currentDurability + durabilityIncrease);
+
+        UpdateVisuals();
+
+        return true;
+    }
+
+    public bool UpgradeArea ()
+    {
+        if ( ! CanUpgradeArea ) return false;
+
+        areaLevel++;
+
+        UpdateVisuals();
+
+        return true;
+    }
+
     private Color GetDurabilityColor ()
     {
         if ( IsBroken ) return destroyedColor;
@@ -70,19 +111,14 @@ public class KeyDurability : MonoBehaviour
         {
             Color color = GetDurabilityColor();
 
-            keyRenderer.GetPropertyBlock(propertyBlock);
-
             propertyBlock.SetColor("_BaseColor", color);
             propertyBlock.SetColor("_Color", color);
-
             keyRenderer.SetPropertyBlock(propertyBlock);
         }
 
         if ( durabilityText != null )
-        {
             durabilityText.text = IsBroken
                 ? "H.S."
                 : $"{currentDurability}/{maxDurability}";
-        }
     }
 }

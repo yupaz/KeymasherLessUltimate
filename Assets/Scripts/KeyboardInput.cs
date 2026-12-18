@@ -72,6 +72,8 @@ public class KeyboardInput : MonoBehaviour
 
     private void HandleKeyPress ( char character )
     {
+        if ( ! isActiveAndEnabled) return;
+
         char letter = char.ToUpperInvariant(character);
 
         GameObject key = keyboardGenerator.GetKey(letter);

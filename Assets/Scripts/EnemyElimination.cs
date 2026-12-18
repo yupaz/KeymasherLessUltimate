@@ -54,8 +54,16 @@ public class EnemyElimination : MonoBehaviour
     {
         Vector3 localPosition = key.transform.InverseTransformPoint(enemy.transform.position);
 
-        bool insideWidth = Mathf.Abs(localPosition.x) <= hitAreaWidth / 2f;
-        bool insideDepth = Mathf.Abs(localPosition.z) <= hitAreaDepth / 2f;
+        float areaBonus = 0f;
+
+        if ( key.TryGetComponent(out KeyDurability durability) )
+            areaBonus = durability.HitAreaBonus;
+
+        float finalWidth = hitAreaWidth + areaBonus;
+        float finalDepth = hitAreaDepth + areaBonus;
+
+        bool insideWidth = Mathf.Abs(localPosition.x) <= finalWidth / 2f;
+        bool insideDepth = Mathf.Abs(localPosition.z) <= finalDepth / 2f;
 
         return insideWidth && insideDepth;
     }
